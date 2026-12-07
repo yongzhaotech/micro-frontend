@@ -14,11 +14,11 @@ export default defineConfig({
     federation({
       name: 'micro-frontend',
       remotes: {
-        // advertise_app: {
-        //   type: 'module',
-        //   name: 'advertise_app',
-        //   entry: 'https://react.app.test/remoteEntry.js',
-        // },
+        advertise_app: {
+          type: 'var',
+          name: 'advertise_app',
+          entry: 'https://react.app.test/ads/remoteEntry.js',
+        },
         next_js_app: {
           type: 'module',
           name: 'next_js_app',

@@ -185,21 +185,22 @@
 
 a.nav-link {
   text-decoration: none;
-  color: var(--accent);
+  color: var(--layout-text);
   padding: 3px 8px;
   margin: 0 5px;
   border-radius: 6px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--layout-text);
   font-weight: 700;
 
   &:hover {
     box-shadow: var(--shadow);
-    color: var(--text-h);
+    text-decoration: underline;
+    color: var(--layout-text);
   }
 }
 
 a.disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
   pointer-events: none; /* Prevents any accidental mouse events */
   text-decoration: none;
@@ -216,7 +217,8 @@ footer {
   text-align: center;
   display: flex;
   justify-content: center;
-  background: var(--bg); /* Add background so it doesn't look transparent */
+  background: var(--layout-bg);
+  color: var(--layout-text);
   border-top: 1px solid var(--border);
   z-index: 100;
 }
@@ -233,10 +235,14 @@ header {
   left: 0;
   width: 100%;
   box-sizing: border-box;
-  background: var(--bg);
+  background: var(--layout-bg);
+  color: var(--layout-text);
   border-bottom: 1px solid var(--border);
   padding: 16px 20px;
   z-index: 101;
+  h1 {
+    color: var(--layout-text);
+  }
 }
 
 h1 {
@@ -251,7 +257,31 @@ h2 {
 
 nav {
   display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
   justify-content: center;
+}
+
+main#ad_content_area {
+  border: 1px solid #a6a6a6 !important;
+}
+
+#nextjs-ads-list {
+  select {
+    max-width: 135px;
+  }
+  input {
+    max-width: 200px;
+  }
+  table th,
+  table td {
+    padding: 3px;
+    text-align: left;
+  }
+}
+
+article{
+  max-width: 70%;
+  margin: 0 auto;
+  p, ul {
+    text-align: left;
+  }
 }
