@@ -1,20 +1,19 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation, Link } from "react-router-dom";
 import { pages, routes } from "./constants";
-import { useLocation } from "react-router-dom";
 
 const Navigation = () => {
   const location = useLocation();
   return (
     <nav aria-label="navigation">
       {Object.entries(pages).map(([name, path], index) => (
-        <a
+        <Link
           key={index}
-          href={path}
+          to={path}
           className={`nav-link${location.pathname === path ? " disabled" : ""}`}
           aria-disabled={location.pathname === path}
         >
           {name}
-        </a>
+        </Link>
       ))}
     </nav>
   );
@@ -38,7 +37,7 @@ const App = () => {
           ))}
         </Routes>
       </div>
-      <footer>Micro Frontend - remote applications</footer>
+      <footer>Micro Frontend - React, NextJs</footer>
     </>
   );
 };
