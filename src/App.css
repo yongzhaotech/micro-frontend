@@ -183,7 +183,9 @@
   }
 }
 
-a.nav-link {
+a.nav-link,
+.sign-in-button,
+.sign-out-button {
   text-decoration: none;
   color: var(--layout-text);
   padding: 3px 8px;
@@ -191,6 +193,8 @@ a.nav-link {
   border-radius: 6px;
   border: 1px solid var(--layout-text);
   font-weight: 700;
+  background: var(--layout-bg);
+  cursor: pointer;
 
   &:hover {
     box-shadow: var(--shadow);
@@ -258,6 +262,7 @@ h2 {
 nav {
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 main#ad_content_area {
@@ -278,10 +283,11 @@ main#ad_content_area {
   }
 }
 
-article{
+article {
   max-width: 70%;
   margin: 0 auto;
-  p, ul {
+  p,
+  ul {
     text-align: left;
   }
 }
