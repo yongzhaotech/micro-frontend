@@ -40,6 +40,16 @@ const Home = () => {
         NextJS App" to experience server-side rendering capabilities integrated
         into the micro frontend ecosystem.
       </p>
+      <h2>Single Sign-On (SSO)</h2>
+      <p>
+        The Single sign-on feature is in place, allowing users to
+        authenticate once and securely access multiple applications within the
+        micro frontend platform. After signing in, the system maintains a
+        unified session across the React host and remote applications, providing
+        a seamless experience without repeated login prompts. SSO helps
+        centralize identity management, improve security, and simplify access
+        for users moving between integrated services.
+      </p>
     </article>
   );
 };

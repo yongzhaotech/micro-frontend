@@ -7,7 +7,7 @@ type NavProps = {
   isAuthenticated: boolean;
   userName?: string;
   signIn: () => Promise<void>;
-  signOut: () => Promise<void>;
+  signOut: () => Promise<unknown>;
 };
 
 const filterRoutes =
@@ -36,12 +36,12 @@ const Navigation = ({
       ))}
       {!isAuthenticated && (
         <button onClick={signIn} className="sign-in-button">
-          Single Sign On
+          Single sign-on
         </button>
       )}
       {isAuthenticated && (
         <button onClick={signOut} className="sign-out-button">
-          Sign Out
+          Single sign-out
         </button>
       )}
       {isAuthenticated && userName && (
