@@ -1,4 +1,12 @@
 export type RouteProps = {
     path: string;
     component: React.ComponentType;
+    isProtected?: boolean;
+};
+
+export type IDPMetadata = {
+    issuer: string;
+    authorization_endpoint: string;
+    token_endpoint: string;
+    jwks_uri: string;
 };

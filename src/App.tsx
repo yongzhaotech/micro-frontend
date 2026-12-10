@@ -1,7 +1,26 @@
 import { Routes, Route, useLocation, Link } from "react-router-dom";
+import { type RouteProps } from "./types";
 import { pages, routes } from "./constants";
+import { useAuth } from "./hooks/auth-hook";
 
-const Navigation = () => {
+type NavProps = {
+  isAuthenticated: boolean;
+  userName?: string;
+  signIn: () => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const filterRoutes =
+  (isAuthenticated: boolean) =>
+  ({ isProtected = false }: RouteProps) =>
+    !isProtected || isAuthenticated;
+
+const Navigation = ({
+  isAuthenticated,
+  userName,
+  signIn,
+  signOut,
+}: NavProps) => {
   const location = useLocation();
   return (
     <nav aria-label="navigation">
@@ -9,32 +28,55 @@ const Navigation = () => {
         <Link
           key={index}
           to={path}
-          className={`nav-link${location.pathname === path ? " disabled" : ""}`}
-          aria-disabled={location.pathname === path}
+          className={`nav-link${!isAuthenticated || location.pathname === path ? " disabled" : ""}`}
+          aria-disabled={!isAuthenticated || location.pathname === path}
         >
           {name}
         </Link>
       ))}
+      {!isAuthenticated && (
+        <button onClick={signIn} className="sign-in-button">
+          Single Sign On
+        </button>
+      )}
+      {isAuthenticated && (
+        <button onClick={signOut} className="sign-out-button">
+          Sign Out
+        </button>
+      )}
+      {isAuthenticated && userName && (
+        <span className="user-name">Hello, {userName}</span>
+      )}
     </nav>
   );
 };
 
 const App = () => {
+  const {
+    isAuthenticated,
+    signOut,
+    signIn,
+    user: { name: userName } = {},
+  } = useAuth();
+
   return (
     <>
       <header>
         <h1>Micro Frontend - remote applications</h1>
-        <Navigation />
+        <Navigation
+          isAuthenticated={isAuthenticated}
+          userName={userName}
+          signIn={signIn}
+          signOut={signOut}
+        />
       </header>
       <div className="overflow-container">
         <Routes>
-          {routes.map((route, index) => (
-            <Route
-              key={index}
-              path={route.path}
-              element={<route.component />}
-            />
-          ))}
+          {routes
+            .filter(filterRoutes(isAuthenticated))
+            .map(({ path, component: Component }) => (
+              <Route key={path} path={path} element={<Component />} />
+            ))}
         </Routes>
       </div>
       <footer>Micro Frontend - React, NextJs</footer>
