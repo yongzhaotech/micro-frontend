@@ -133,8 +133,6 @@ mkcert -cert-file nextjs.app.test+3.pem -key-file nextjs.app.test+3-key.pem loca
     - nssm restart NginxService from an Admin terminal whenever nginx.conf is editted
 
 ### Auto-Start PM2 & Node Apps on Windows Boot
-    <!-- - pm2 start ./node_modules/next/dist/bin/next --name "nextjs-project" -- start -H 127.0.0.1 -p 3001 -->
-    <!-- - pm2 start ./node_modules/.bin/vinext --name "nextjs-project" -- start --port 3001 --hostname 127.0.0.1 -->
     - pm2 start ./node_modules/vinext/dist/cli.js --name "nextjs-project" -- start -H 127.0.0.1 -p 3001
     - Verify Next.js app (and Express/React apps, if managed by PM2) are online, port 3001
     pm2 status
@@ -154,3 +152,7 @@ mkcert -cert-file nextjs.app.test+3.pem -key-file nextjs.app.test+3-key.pem loca
     # Install 'serve' globally if not yet
     - npm install -g serve
     - pm2 start "$(npm root -g)/serve/build/main.js" --name "react-app" -- -s build -l 3000
+
+## Add React App (micro-fronted) (port 5000) to PM2
+    - npm run build
+    - pm2 start "$(npm root -g)/serve/build/main.js" --name "micro-frontend" -- -s dist -l 5000
