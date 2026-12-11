@@ -39,10 +39,7 @@ const getAuthStatus = async (): Promise<AuthStatus | undefined> => {
             credentials: "include",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: new URLSearchParams({
-                client_id: OIDC.CLIENT_ID
-            })
+            }
         });
         if (!response.ok) return undefined;
         const data = await response.json() as AuthStatus;
