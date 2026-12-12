@@ -231,6 +231,15 @@ footer {
   overflow: auto;
   margin-top: 120px; /* Height of header + padding */
   margin-bottom: 50px; /* Height of footer */
+  display: flex;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  text-align: start;
+  gap: 10px;
 }
 
 header {

@@ -71,6 +71,10 @@ const App = () => {
         />
       </header>
       <div className="overflow-container">
+        <div className="side-nav">
+          <a href="https://react.app.test">Remote React</a>
+          <a href="https://nextjs.app.test">Remote NextJs</a>
+        </div>
         <Routes>
           {routes
             .filter(filterRoutes(isAuthenticated))
