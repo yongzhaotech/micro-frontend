@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { OIDC } from "../constants";
 import type { IDPMetadata } from "../types";
 
@@ -64,6 +64,7 @@ const getOidcSettings = async (): Promise<IDPMetadata | null> => {
 export const useAuth = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState<AuthStatus["user"]>();
+    const [isPending, startTransition] = useTransition();
     const hasProcessedCallback = useRef(false);
 
     useEffect(() => {
@@ -187,6 +188,7 @@ export const useAuth = () => {
 
     const signOut = async () => {
         try {
+            await new Promise(resolve => setTimeout(resolve, 2500)); // Ensure we have s time for showing the sign-out transition
             const response = await fetch(`${OIDC.AUTHORITY}/auth/logout`, {
                 method: "POST",
                 credentials: "include",
@@ -202,6 +204,12 @@ export const useAuth = () => {
         }
     };
 
-    return { isAuthenticated, user, signIn, signOut };
+    const signOutWithTransition = () => {
+        startTransition(async () => {
+            await signOut();
+        });
+    };
+
+    return { isAuthenticated, user, signIn, signOut: signOutWithTransition, isSigningOut: isPending };
 };
 

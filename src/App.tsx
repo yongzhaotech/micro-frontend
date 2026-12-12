@@ -5,9 +5,10 @@ import { useAuth } from "./hooks/auth-hook";
 
 type NavProps = {
   isAuthenticated: boolean;
+  isSigningOut: boolean;
   userName?: string;
   signIn: () => Promise<void>;
-  signOut: () => Promise<unknown>;
+  signOut: () => void;
 };
 
 const filterRoutes =
@@ -18,6 +19,7 @@ const filterRoutes =
 const Navigation = ({
   isAuthenticated,
   userName,
+  isSigningOut,
   signIn,
   signOut,
 }: NavProps) => {
@@ -40,8 +42,8 @@ const Navigation = ({
         </button>
       )}
       {isAuthenticated && (
-        <button onClick={signOut} className="sign-out-button">
-          Single sign-out
+        <button onClick={signOut} className="sign-out-button" disabled={isSigningOut}>
+          {isSigningOut ? "Signing out..." : "Single sign-out"}
         </button>
       )}
       {isAuthenticated && userName && (
@@ -56,6 +58,7 @@ const App = () => {
     isAuthenticated,
     signOut,
     signIn,
+    isSigningOut,
     user: { name: userName } = {},
   } = useAuth();
 
@@ -65,6 +68,7 @@ const App = () => {
         <h1>Micro Frontend - remote applications</h1>
         <Navigation
           isAuthenticated={isAuthenticated}
+          isSigningOut={isSigningOut}
           userName={userName}
           signIn={signIn}
           signOut={signOut}
