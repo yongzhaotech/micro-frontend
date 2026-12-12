@@ -75,13 +75,15 @@ const App = () => {
           <a href="https://react.app.test">Remote React</a>
           <a href="https://nextjs.app.test">Remote NextJs</a>
         </div>
-        <Routes>
-          {routes
-            .filter(filterRoutes(isAuthenticated))
-            .map(({ path, component: Component }) => (
-              <Route key={path} path={path} element={<Component />} />
-            ))}
-        </Routes>
+        <div className="content-area">
+          <Routes>
+            {routes
+              .filter(filterRoutes(isAuthenticated))
+              .map(({ path, component: Component }) => (
+                <Route key={path} path={path} element={<Component />} />
+              ))}
+          </Routes>
+        </div>
       </div>
       <footer>Micro Frontend - React, NextJs</footer>
     </>
