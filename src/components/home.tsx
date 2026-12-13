@@ -3,52 +3,48 @@ const Home = () => {
     <article>
       <h2>Welcome to Micro Frontend Architecture</h2>
       <p>
-        This platform demonstrates a modern approach to building scalable web
-        applications using Module Federation. The system combines multiple
-        independent applications into a cohesive user experience while
-        maintaining complete autonomy in deployment and development.
+        This platform brings together a React host and independently deployed
+        React and Next.js applications using Module Federation. It demonstrates
+        how frontend architecture, standards-based identity, backend services,
+        and persistent data storage can work together as one application.
       </p>
       <h2>How It Works</h2>
       <p>
-        This micro frontend setup consists of a host application (React) that
-        dynamically loads remote applications (React, NextJs). Each remote
-        module operates independently with its own build process, dependencies,
-        and release cycle. This allows independent applications to be developed,
-        tested, and deployed without blocking other parts of the system.
+        The React host dynamically loads remote React and Next.js applications
+        through Module Federation. Each frontend can be developed and released
+        independently. Node.js and Express provide server-side APIs, with MySQL
+        used to store application data.
       </p>
       <h2>Key Features</h2>
       <ul>
         <li>
-          Independent Deployment: Each remote app can be deployed separately
+          Micro frontends: React and Next.js remotes integrate with a React host
+          and can be deployed separately
         </li>
         <li>
-          Shared Dependencies: React, React-DOM, and other common libraries are
-          shared to reduce bundle size
+          Identity and access: OpenID Connect (OIDC), OAuth 2.0, and single
+          sign-on (SSO) support authentication across the applications
         </li>
         <li>
-          Modular Development: Applications can work on features in isolation
+          Backend services: Node.js and Express provide application APIs
         </li>
         <li>
-          Seamless Integration: Remote applications integrate seamlessly into
-          the host application
+          Data storage: MySQL backs the application with a relational database
         </li>
       </ul>
       <h2>Explore the Applications</h2>
       <p>
-        Navigate to "Remote React App" to see the React-based marketplace where
-        users can browse and interact with advertised listings. Try the "Remote
-        NextJS App" to experience server-side rendering capabilities integrated
-        into the micro frontend ecosystem.
+        Sign in with the Single sign-on button to enable the Remote React App
+        and Remote NextJs App navigation buttons. The React remote features a
+        marketplace for browsing listings; the Next.js remote demonstrates a
+        server-rendered application integrated into the same platform.
       </p>
       <h2>Single Sign-On (SSO)</h2>
       <p>
-        The Single sign-on feature is in place, allowing users to
-        authenticate once and securely access multiple applications within the
-        micro frontend platform. After signing in, the system maintains a
-        unified session across the React host and remote applications, providing
-        a seamless experience without repeated login prompts. SSO helps
-        centralize identity management, improve security, and simplify access
-        for users moving between integrated services.
+        The identity provider uses OpenID Connect for sign-in and OAuth 2.0
+        authorization to grant applications access. After authentication, a
+        shared sign-on experience lets users move between the host and remote
+        applications without signing in again.
       </p>
     </article>
   );
