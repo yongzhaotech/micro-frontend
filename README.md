@@ -114,8 +114,8 @@ start .\nginx.exe
 tasklist | grep -i nginx
 
 # cd C:\nginx-1.31.10\conf
-<!-- mkcert localhost nextjs.app.test auth.app.test react.app.test 127.0.0.1 -->
-mkcert -cert-file nextjs.app.test+3.pem -key-file nextjs.app.test+3-key.pem localhost "*.app.test" nextjs.app.test auth.app.test react.app.test host.app.test 127.0.0.1
+<!-- mkcert localhost nextjs.laoye-frontend.ca auth.laoye-frontend.ca react.laoye-frontend.ca 127.0.0.1 -->
+mkcert -cert-file nextjs.laoye-frontend.ca+3.pem -key-file nextjs.laoye-frontend.ca+3-key.pem localhost "*.laoye-frontend.ca" nextjs.laoye-frontend.ca auth.laoye-frontend.ca react.laoye-frontend.ca host.laoye-frontend.ca 127.0.0.1
 
 
 ### PM2 and Nginx to auto-start on Windows boot
@@ -156,3 +156,9 @@ mkcert -cert-file nextjs.app.test+3.pem -key-file nextjs.app.test+3-key.pem loca
 ## Add React App (micro-fronted) (port 5000) to PM2
     - npm run build
     - pm2 start "$(npm root -g)/serve/build/main.js" --name "micro-frontend" -- -s dist -l 5000
+
+## nginx changes, run these 3 commands
+- powershell
+taskkill /F /IM nginx.exe
+nssm start NginxService
+Get-Process nginx

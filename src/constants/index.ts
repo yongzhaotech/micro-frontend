@@ -31,10 +31,10 @@ export const pages = {
 };
 
 export const OIDC: Record<string, string> = {
-    AUTHORITY: "https://auth.app.test",
+    AUTHORITY: "https://auth.laoye-frontend.ca",
     SCOPE: "openid profile email api.read access_level",
     CLIENT_ID: "micro-frontend-host",
-    REDIRECT_URI: "https://host.app.test",
+    REDIRECT_URI: "https://host.laoye-frontend.ca",
     RESPONSE_TYPE: "code",
     GRANT_TYPE: "authorization_code",
     CODE_CHALLENGE_METHOD: "S256",

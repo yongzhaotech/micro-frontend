@@ -76,8 +76,8 @@ const App = () => {
       </header>
       <div className="overflow-container">
         <div className="side-nav">
-          <a href="https://react.app.test">Remote React</a>
-          <a href="https://nextjs.app.test">Remote NextJs</a>
+          <a href="https://react.laoye-frontend.ca">Remote React</a>
+          <a href="https://nextjs.laoye-frontend.ca">Remote NextJs</a>
         </div>
         <div className="content-area">
           <Routes>

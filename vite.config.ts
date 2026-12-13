@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     host: '127.0.0.1', // Binds to IPv4 so Nginx (127.0.0.1:5000) can connect
     port: 5000,
-    allowedHosts: ['host.app.test'], // Prevents Vite from blocking the custom domain
+    allowedHosts: ['host.laoye-frontend.ca'], // Prevents Vite from blocking the custom domain
   },
   plugins: [
     react(),
@@ -17,12 +17,12 @@ export default defineConfig({
         advertise_app: {
           type: 'var',
           name: 'advertise_app',
-          entry: 'https://react.app.test/ads/remoteEntry.js',
+          entry: 'https://react.laoye-frontend.ca/ads/remoteEntry.js',
         },
         next_js_app: {
           type: 'module',
           name: 'next_js_app',
-          entry: 'https://nextjs.app.test/remoteEntry.js',
+          entry: 'https://nextjs.laoye-frontend.ca/remoteEntry.js',
         }
       },
       shared: {
