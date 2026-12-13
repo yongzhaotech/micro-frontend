@@ -309,3 +309,72 @@ article {
     text-align: left;
   }
 }
+
+@media (max-width: 640px) {
+  header {
+    position: relative;
+    padding: 14px 12px;
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+  }
+
+  a.nav-link,
+  .sign-in-button,
+  .sign-out-button {
+    margin: 0;
+    padding: 7px 8px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .overflow-container {
+    flex-direction: column;
+    overflow: visible;
+    margin-top: 0;
+    margin-bottom: 58px;
+  }
+
+  .side-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 14px 8px;
+    text-align: center;
+
+    a {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-h);
+      background: var(--social-bg);
+      text-decoration: none;
+    }
+  }
+
+  .content-area {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 14px 24px;
+  }
+
+  article {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
