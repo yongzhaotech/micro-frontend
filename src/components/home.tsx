@@ -1,4 +1,7 @@
+import { useTrack } from "../hooks/track_hook";
+
 const Home = () => {
+  useTrack();
   return (
     <article>
       <h2>Welcome to Micro Frontend Architecture</h2>
@@ -25,9 +28,7 @@ const Home = () => {
           Identity and access: OpenID Connect (OIDC), OAuth 2.0, and single
           sign-on (SSO) support authentication across the applications
         </li>
-        <li>
-          Backend services: Node.js and Express provide application APIs
-        </li>
+        <li>Backend services: Node.js and Express provide application APIs</li>
         <li>
           Data storage: MySQL backs the application with a relational database
         </li>

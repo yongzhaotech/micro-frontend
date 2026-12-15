@@ -35,15 +35,8 @@ const Button = ({
   path,
   ssoPath,
 }: ButtonProps) => {
-  // const onClick = () => {
-  //   document.location.assign(ssoPath);
-  // };
-
   if (isProtected && !isAuthenticated) {
     return (
-      // <button onClick={onClick} className="sign-in-button">
-      //   {name}
-      // </button>
       <a href={ssoPath} className="nav-link">
         {name}
       </a>
