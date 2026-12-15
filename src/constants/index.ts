@@ -7,28 +7,27 @@ export const routes: RouteProps[] = [
     {
         path: "/",
         component: Home,
+        label: "Home"
     },
     {
         path: "/advertise",
         component: Advertise,
         isProtected: true,
+        label: "Remote React App",
+        ssoPath: "https://react.laoye-frontend.ca/ads/auto-sign-in"
     },
     {
         path: "/next-app",
         component: NextJsApp,
         isProtected: true,
+        label: "Remote NextJs App",
+        ssoPath: "https://nextjs.laoye-frontend.ca/api/auth/login"
     },
     {
         path: "*",
         component: Home,
     }
 ];
-
-export const pages = {
-    Home: "/",
-    "Remote React App": "/advertise",
-    "Remote NextJs App": "/next-app",
-};
 
 export const OIDC: Record<string, string> = {
     AUTHORITY: "https://auth.laoye-frontend.ca",
@@ -37,5 +36,5 @@ export const OIDC: Record<string, string> = {
     REDIRECT_URI: "https://host.laoye-frontend.ca",
     RESPONSE_TYPE: "code",
     GRANT_TYPE: "authorization_code",
-    CODE_CHALLENGE_METHOD: "S256",
+    CODE_CHALLENGE_METHOD: "S256"
 };

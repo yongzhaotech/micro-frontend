@@ -2,6 +2,8 @@ export type RouteProps = {
     path: string;
     component: React.ComponentType;
     isProtected?: boolean;
+    ssoPath?: string;
+    label?: string;
 };
 
 export type IDPMetadata = {
