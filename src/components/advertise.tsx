@@ -1,9 +1,11 @@
 import React from "react";
 import { ErrorBoundary } from "react-error-boundary";
+import { useTrack } from "../hooks/track_hook";
 
 const ReactAdsList = React.lazy(() => import("advertise_app/AdvertiseList"));
 
 const ReactApp = () => {
+  useTrack();
   return (
     <>
       <h2>
