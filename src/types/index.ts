@@ -1,6 +1,6 @@
 export type RouteProps = {
     path: string;
-    component: React.ComponentType;
+    component: React.ComponentType<{ isAuthenticated?: boolean }>;
     isProtected?: boolean;
     ssoPath?: string;
     label?: string;

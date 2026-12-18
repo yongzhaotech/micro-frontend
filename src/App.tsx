@@ -125,7 +125,7 @@ const App = () => {
             {routes
               .filter(filterRoutes(isAuthenticated))
               .map(({ path, component: Component }) => (
-                <Route key={path} path={path} element={<Component />} />
+                <Route key={path} path={path} element={<Component isAuthenticated={isAuthenticated} />} />
               ))}
           </Routes>
         </div>

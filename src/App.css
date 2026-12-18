@@ -384,3 +384,19 @@ h2 a {
   font-weight: inherit;
   font-size: inherit;
 }
+
+.browse-ads-button {
+  display: block;
+  color: blue;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 0.1rem;
+  text-align: left;
+  text-decoration: underline;
+}
+
+dialog {
+  border: 1px solid var(--border);
+  max-height: 85vh;
+}
