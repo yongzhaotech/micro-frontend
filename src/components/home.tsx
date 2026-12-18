@@ -64,8 +64,9 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
         <p>
           Sign in with the Single sign-on button to enable the Remote React App
           and Remote NextJs App navigation buttons. The React remote features a
-          marketplace for browsing listings; the Next.js remote demonstrates a
-          server-rendered application integrated into the same platform.
+          marketplace where visitors can browse listings and post items they
+          want to sell; the Next.js remote demonstrates a server-rendered
+          application integrated into the same platform.
         </p>
         <h2>Single Sign-On (SSO)</h2>
         <p>
