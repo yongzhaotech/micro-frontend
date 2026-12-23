@@ -396,8 +396,13 @@ h2 a {
   text-decoration: underline;
 }
 
+@media only screen and (max-width: 768px) {
+  dialog {
+    width: 100vw;
+  }
+}
+
 dialog {
   border: 1px solid var(--border);
   max-height: 85vh;
-  width: auto;
 }
