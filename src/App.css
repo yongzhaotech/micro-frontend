@@ -399,4 +399,5 @@ h2 a {
 dialog {
   border: 1px solid var(--border);
   max-height: 85vh;
+  width: auto;
 }
