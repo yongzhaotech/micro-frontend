@@ -59,6 +59,11 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
           <li>
             Data storage: MySQL backs the application with a relational database
           </li>
+          <li>
+            Drone tracking: Tactical Map provides single-drone and fleet views,
+            with live positions, altitude, and telemetry status displayed on a
+            map
+          </li>
         </ul>
         <h2>Explore the Applications</h2>
         <p>
@@ -66,7 +71,12 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
           and Remote NextJs App navigation buttons. The React remote features a
           marketplace where visitors can browse listings and post items they
           want to sell; the Next.js remote demonstrates a server-rendered
-          application integrated into the same platform.
+          application integrated into the same platform. Tactical Map includes
+          a single-drone view and a multi-drone fleet view. The fleet view
+          receives telemetry frames over a WebSocket and updates drone markers,
+          connection health, active and stale track counts, and a Toronto
+          geofence in real time. It also includes a control for simulating
+          packet loss.
         </p>
         <h2>Single Sign-On (SSO)</h2>
         <p>
