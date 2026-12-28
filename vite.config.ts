@@ -23,7 +23,12 @@ export default defineConfig({
           type: 'module',
           name: 'next_js_app',
           entry: 'https://nextjs.laoye-frontend.ca/remoteEntry.js',
-        }
+        },
+        drones_app: {
+          type: 'module',
+          name: 'drones_app',
+          entry: 'https://drones.laoye-frontend.ca/remoteEntry.js',
+        },
       },
       shared: {
         react: { singleton: true, requiredVersion: '^19.3.1' },

@@ -362,7 +362,6 @@ h2 a {
   font-size: inherit;
 }
 
-
 a {
   color: blue;
 }
@@ -389,6 +388,15 @@ dialog {
   max-height: 85vh;
 }
 
+dialog.drones {
+  max-height: 80vh;
+  width: auto;
+  margin: auto;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
 /* Base styles (Mobile: < 768px) */
 nav.navigation {
   display: grid;
@@ -402,6 +410,10 @@ nav.navigation {
 @media (min-width: 768px) {
   nav.navigation {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  dialog.drones {
+    width: 100%;
   }
 }
 
@@ -443,5 +455,9 @@ a.nav-link,
   .sign-in-button,
   .sign-out-button {
     width: 160px;
+  }
+
+  dialog.drones {
+    width: 1024px;
   }
 }
