@@ -151,11 +151,18 @@ mkcert -cert-file nextjs.laoye-frontend.ca+3.pem -key-file nextjs.laoye-frontend
     - npm run build
     # Install 'serve' globally if not yet
     - npm install -g serve
-    - pm2 start "$(npm root -g)/serve/build/main.js" --name "react-app" -- -s build -l 3000
+    - 
+    npm run build
+    pm2 delete react-app
+    pm2 start "$(npm root -g)/serve/build/main.js" --name "react-app" -- -s build -l 3000
 
 ## Add React App (micro-fronted) (port 5000) to PM2
     - npm run build
-    - pm2 start "$(npm root -g)/serve/build/main.js" --name "micro-frontend" -- -s dist -l 5000
+    pm2 start "$(npm root -g)/serve/build/main.js" --name "micro-frontend" -- -s dist -l 5000
+
+## Add tactical-map (port 4500) to PM2
+    - npm run build
+    pm2 start "$(npm root -g)/serve/build/main.js" --name "drone-app" -- -s dist -l 4500
 
 ## nginx changes, run these 3 commands
 - powershell

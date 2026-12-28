@@ -2,12 +2,20 @@ import { type RouteProps } from "../types";
 import Home from "../components/home";
 import Advertise from "../components/advertise";
 import NextJsApp from "../components/next-js-app";
+import DronesApp from "../components/drones";
 
 export const routes: RouteProps[] = [
     {
         path: "/",
         component: Home,
         label: "Home"
+    },
+    {
+        path: "/drones",
+        component: DronesApp,
+        isProtected: true,
+        label: "Drones React App",
+        ssoPath: "https://drones.laoye-frontend.ca/auto-sign-in"
     },
     {
         path: "/advertise",

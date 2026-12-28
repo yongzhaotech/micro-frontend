@@ -63,7 +63,7 @@ const Navigation = ({
 }: NavProps) => {
   const location = useLocation();
   return (
-    <nav aria-label="navigation">
+    <nav aria-label="navigation" className="navigation">
       {routes
         .filter(filterLabels)
         .map(({ label: name, path, isProtected, ssoPath }) => (
