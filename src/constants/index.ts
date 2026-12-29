@@ -14,7 +14,7 @@ export const routes: RouteProps[] = [
         path: "/drones",
         component: DronesApp,
         isProtected: true,
-        label: "Drones React App",
+        label: "Drones Tracking",
         ssoPath: "https://drones.laoye-frontend.ca/auto-sign-in"
     },
     {
