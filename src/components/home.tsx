@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Ads from "./browse-ads";
+import Drones from "./browse-drones";
 import { useTrack } from "../hooks/track_hook";
 
 const BrowseAds = ({ children }: { children?: React.ReactNode }) => {
@@ -7,27 +8,48 @@ const BrowseAds = ({ children }: { children?: React.ReactNode }) => {
   return <Ads>{children}</Ads>;
 };
 
+const BrowseDrones = ({ children }: { children?: React.ReactNode }) => {
+  useTrack("browse drones");
+  return <Drones>{children}</Drones>;
+};
+
 const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogAdsRef = useRef<HTMLDialogElement>(null);
+  const dialogDronesRef = useRef<HTMLDialogElement>(null);
   const [openAds, setOpenAds] = useState(false);
+  const [openDrones, setOpenDrones] = useState(false);
   const browseAds = () => {
     setOpenAds(true);
-    dialogRef.current?.showModal();
+    dialogAdsRef.current?.showModal();
+  };
+  const browseDrones = () => {
+    setOpenDrones(true);
+    dialogDronesRef.current?.showModal();
   };
   const closeAds = () => {
     setOpenAds(false);
-    dialogRef.current?.close();
+    dialogAdsRef.current?.close();
+  };
+  const closeDrones = () => {
+    setOpenDrones(false);
+    dialogDronesRef.current?.close();
   };
 
   useTrack();
+
   return (
     <>
       <article>
         <h2>Welcome to Micro Frontend Architecture</h2>
         {!isAuthenticated && (
-          <button onClick={browseAds} className="browse-ads-button">
-            Browse Ads
-          </button>
+          <div className="browse-button-container">
+            <button onClick={browseAds} className="browse-button">
+              Browse Ads
+            </button>
+            <button onClick={browseDrones} className="browse-button">
+              Watch Drones
+            </button>
+          </div>
         )}
         <p>
           This platform brings together a React host and independently deployed
@@ -54,7 +76,8 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
             sign-on (SSO) support authentication across the applications
           </li>
           <li>
-            Backend services: Node.js and Express provide application APIs and WebSocket support for real-time communication
+            Backend services: Node.js and Express provide application APIs and
+            WebSocket support for real-time communication
           </li>
           <li>
             Data storage: MySQL backs the application with a relational database
@@ -71,8 +94,8 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
           and Remote NextJs App navigation buttons. The React remote features a
           marketplace where visitors can browse listings and post items they
           want to sell; the Next.js remote demonstrates a server-rendered
-          application integrated into the same platform. Tactical Map includes
-          a single-drone view and a multi-drone fleet view. The fleet view
+          application integrated into the same platform. Tactical Map includes a
+          single-drone view and a multi-drone fleet view. The fleet view
           receives telemetry frames over a WebSocket and updates drone markers,
           connection health, active and stale track counts, and a Toronto
           geofence in real time. It also includes a control for simulating
@@ -86,14 +109,23 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
           applications without signing in again.
         </p>
       </article>
-      <dialog ref={dialogRef}>
+      <dialog ref={dialogAdsRef}>
         {openAds && (
           <BrowseAds>
-            <button onClick={closeAds} className="browse-ads-button">
+            <button onClick={closeAds} className="browse-button">
               Close
             </button>
             <p>Sign-in is required to use all features.</p>
           </BrowseAds>
+        )}
+      </dialog>
+      <dialog ref={dialogDronesRef} className="drones">
+        {openDrones && (
+          <BrowseDrones>
+            <button onClick={closeDrones} className="browse-button">
+              Close
+            </button>
+          </BrowseDrones>
         )}
       </dialog>
     </>

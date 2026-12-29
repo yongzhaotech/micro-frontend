@@ -366,7 +366,12 @@ a {
   color: blue;
 }
 
-.browse-ads-button {
+.browse-button-container {
+  display: flex;
+  gap: 10px;
+}
+
+.browse-button {
   display: block;
   color: blue;
   background: none;
@@ -393,8 +398,13 @@ dialog.drones {
   width: auto;
   margin: auto;
   border: none;
-  background: none;
+  background: #ffffff;
+  overflow: hidden;
   padding: 0;
+}
+
+dialog.drones button {
+  margin: 8px;
 }
 
 /* Base styles (Mobile: < 768px) */
