@@ -54,7 +54,7 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
             sign-on (SSO) support authentication across the applications
           </li>
           <li>
-            Backend services: Node.js and Express provide application APIs
+            Backend services: Node.js and Express provide application APIs and WebSocket support for real-time communication
           </li>
           <li>
             Data storage: MySQL backs the application with a relational database
