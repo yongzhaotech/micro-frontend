@@ -141,18 +141,24 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
       <dialog ref={dialogDronesRef} className="drones">
         {openDrones && (
           <BrowseDrones>
-            <button onClick={closeDrones} className="browse-button">
-              Close
-            </button>
+            <div className="browse-button-container">
+              <button onClick={closeDrones} className="browse-button">
+                Close
+              </button>
+              <span>50 Hz live WSS telemetry</span>
+            </div>
           </BrowseDrones>
         )}
       </dialog>
       <dialog ref={dialogDroneRef} className="drones">
         {openDrone && (
           <BrowseDrone>
-            <button onClick={closeDrone} className="browse-button">
-              Close
-            </button>
+            <div className="browse-button-container">
+              <button onClick={closeDrone} className="browse-button">
+                Close
+              </button>
+              <span>50 Hz live WSS telemetry</span>
+            </div>
           </BrowseDrone>
         )}
       </dialog>
