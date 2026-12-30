@@ -63,10 +63,10 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               Browse Ads
             </button>
             <button onClick={browseDrones} className="browse-button">
-              Watch GTA Fleet
+              Watch GTA Fleet (50Hz)
             </button>
             <button onClick={browseDrone} className="browse-button">
-              Watch YYZ - GOH Drone
+              Watch YYZ - GOH Drone (50Hz)
             </button>
           </div>
         )}
