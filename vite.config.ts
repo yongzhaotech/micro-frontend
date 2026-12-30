@@ -28,7 +28,7 @@ export default defineConfig({
           type: 'module',
           name: 'drones_app',
           entry: 'https://drones.laoye-frontend.ca/remoteEntry.js',
-        },
+        }
       },
       shared: {
         react: { singleton: true, requiredVersion: '^19.3.1' },

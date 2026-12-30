@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import Ads from "./browse-ads";
 import Drones from "./browse-drones";
+import Drone from "./drone";
 import { useTrack } from "../hooks/track_hook";
 
 const BrowseAds = ({ children }: { children?: React.ReactNode }) => {
@@ -9,15 +10,22 @@ const BrowseAds = ({ children }: { children?: React.ReactNode }) => {
 };
 
 const BrowseDrones = ({ children }: { children?: React.ReactNode }) => {
-  useTrack("browse drones");
+  useTrack("browse GTA fleet");
   return <Drones>{children}</Drones>;
+};
+
+const BrowseDrone = ({ children }: { children?: React.ReactNode }) => {
+  useTrack("browse YYZ - GOH Drone");
+  return <Drone>{children}</Drone>;
 };
 
 const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
   const dialogAdsRef = useRef<HTMLDialogElement>(null);
   const dialogDronesRef = useRef<HTMLDialogElement>(null);
+  const dialogDroneRef = useRef<HTMLDialogElement>(null);
   const [openAds, setOpenAds] = useState(false);
   const [openDrones, setOpenDrones] = useState(false);
+  const [openDrone, setOpenDrone] = useState(false);
   const browseAds = () => {
     setOpenAds(true);
     dialogAdsRef.current?.showModal();
@@ -25,6 +33,14 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
   const browseDrones = () => {
     setOpenDrones(true);
     dialogDronesRef.current?.showModal();
+  };
+  const browseDrone = () => {
+    setOpenDrone(true);
+    dialogDroneRef.current?.showModal();
+  };
+  const closeDrone = () => {
+    setOpenDrone(false);
+    dialogDroneRef.current?.close();
   };
   const closeAds = () => {
     setOpenAds(false);
@@ -47,7 +63,10 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               Browse Ads
             </button>
             <button onClick={browseDrones} className="browse-button">
-              Watch Drones
+              Watch GTA Fleet
+            </button>
+            <button onClick={browseDrone} className="browse-button">
+              Watch YYZ - GOH Drone
             </button>
           </div>
         )}
@@ -126,6 +145,15 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               Close
             </button>
           </BrowseDrones>
+        )}
+      </dialog>
+      <dialog ref={dialogDroneRef} className="drones">
+        {openDrone && (
+          <BrowseDrone>
+            <button onClick={closeDrone} className="browse-button">
+              Close
+            </button>
+          </BrowseDrone>
         )}
       </dialog>
     </>
