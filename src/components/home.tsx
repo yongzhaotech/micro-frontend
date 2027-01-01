@@ -106,6 +106,9 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
             with live positions, altitude, and telemetry status displayed on a
             map
           </li>
+          <li>
+            Automated CI/CD: All applications are continuously tested and deployed via GitHub Actions
+          </li>
         </ul>
         <h2>Explore the Applications</h2>
         <p>
