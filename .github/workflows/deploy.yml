@@ -1,0 +1,17 @@
+name: Deploy Micro Frontend Host
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Pull, Build, and Restart
+        shell: cmd
+        run: |
+          cd /d "%USERPROFILE%\apps\micro-frontend"
+          git fetch origin main
+          git reset --hard origin/main
+          call npm i
+          call npm run build
+          call pm2 restart micro-frontend
