@@ -9,7 +9,7 @@ const NextJsApp = () => {
   return (
     <>
       <h2>
-        <a href="https://nextjs.app.test">
+        <a href="https://nextjs.laoye-frontend.ca">
           Remote NextJs Application
         </a>
       </h2>

@@ -6,7 +6,7 @@ const DronesApp = () => {
   return (
     <>
       <h2>
-        <a href="https://drones.app.test">Drones React Application</a>
+        <a href="https://drones.laoye-frontend.ca">Drones React Application</a>
       </h2>
       <Drones />
     </>
