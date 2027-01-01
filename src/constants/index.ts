@@ -15,21 +15,21 @@ export const routes: RouteProps[] = [
         component: DronesApp,
         isProtected: true,
         label: "Drones Tracking",
-        ssoPath: "https://drones.laoye-frontend.ca/auto-sign-in"
+        ssoPath: "https://drones.app.test/auto-sign-in"
     },
     {
         path: "/advertise",
         component: Advertise,
         isProtected: true,
         label: "Remote React App",
-        ssoPath: "https://react.laoye-frontend.ca/ads/auto-sign-in"
+        ssoPath: "https://react.app.test/ads/auto-sign-in"
     },
     {
         path: "/next-app",
         component: NextJsApp,
         isProtected: true,
         label: "Remote NextJs App",
-        ssoPath: "https://nextjs.laoye-frontend.ca/api/auth/login"
+        ssoPath: "https://nextjs.app.test/api/auth/login"
     },
     {
         path: "*",
@@ -38,10 +38,10 @@ export const routes: RouteProps[] = [
 ];
 
 export const OIDC: Record<string, string> = {
-    AUTHORITY: "https://auth.laoye-frontend.ca",
+    AUTHORITY: "https://auth.app.test",
     SCOPE: "openid profile email api.read access_level",
     CLIENT_ID: "micro-frontend-host",
-    REDIRECT_URI: "https://host.laoye-frontend.ca",
+    REDIRECT_URI: "https://host.app.test",
     RESPONSE_TYPE: "code",
     GRANT_TYPE: "authorization_code",
     CODE_CHALLENGE_METHOD: "S256"

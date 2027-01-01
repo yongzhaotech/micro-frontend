@@ -6,7 +6,7 @@ const ReactApp = () => {
   return (
     <>
       <h2>
-        <a href="https://react.laoye-frontend.ca">Remote React Application</a>
+        <a href="https://react.app.test">Remote React Application</a>
       </h2>
       <Ads />
     </>
