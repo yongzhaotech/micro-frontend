@@ -63,10 +63,10 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               Browse Ads
             </button>
             <button onClick={browseDrones} className="browse-button">
-              GTA Fleet (50 Hz)
+              GTA Fleet
             </button>
             <button onClick={browseDrone} className="browse-button">
-              YYZ - GOH Drone (50 Hz)
+              YYZ - GOH Drone
             </button>
           </div>
         )}
@@ -153,7 +153,7 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               <button onClick={closeDrones} className="browse-button">
                 Close
               </button>
-              <span>50 Hz live WSS telemetry</span>
+              <span>50 Hertz live WSS telemetry</span>
             </div>
           </BrowseDrones>
         )}
@@ -165,7 +165,7 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
               <button onClick={closeDrone} className="browse-button">
                 Close
               </button>
-              <span>50 Hz live WSS telemetry</span>
+              <span>50 Hertz live WSS telemetry</span>
             </div>
           </BrowseDrone>
         )}
