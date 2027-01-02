@@ -87,27 +87,30 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
         <h2>Key Features</h2>
         <ul>
           <li>
-            Micro frontends: React and Next.js remotes integrate with a React
-            host and can be deployed separately
+            <strong>Micro frontends</strong>: React and Next.js remotes
+            integrate with a React host and can be deployed separately
           </li>
           <li>
-            Identity and access: OpenID Connect (OIDC), OAuth 2.0, and single
-            sign-on (SSO) support authentication across the applications
+            <strong>Identity and access</strong>: OpenID Connect (OIDC), OAuth
+            2.0, and single sign-on (SSO) support authentication across the
+            applications
           </li>
           <li>
-            Backend services: Node.js and Express provide application APIs and
-            WebSocket support for real-time communication
+            <strong>Backend services</strong>: Node.js and Express provide
+            application APIs and WebSocket support for real-time communication
           </li>
           <li>
-            Data storage: MySQL backs the application with a relational database
+            <strong>Data storage</strong>: MySQL backs the application with a
+            relational database
           </li>
           <li>
-            Drone tracking: Tactical Map provides single-drone and fleet views,
-            with live positions, altitude, and telemetry status displayed on a
-            map
+            <strong>Drone tracking</strong>: Tactical Map provides single-drone
+            and fleet views, with live positions, altitude, and telemetry status
+            displayed on a map
           </li>
           <li>
-            Automated CI/CD: All applications are continuously tested and deployed via GitHub Actions
+            <strong>Automated CI/CD</strong>: All applications are continuously
+            tested and deployed via GitHub Actions
           </li>
         </ul>
         <h2>Explore the Applications</h2>
@@ -131,13 +134,15 @@ const Home = ({ isAuthenticated = false }: { isAuthenticated?: boolean }) => {
           applications without signing in again.
         </p>
       </article>
-      <dialog ref={dialogAdsRef}>
+      <dialog ref={dialogAdsRef} className="drones">
         {openAds && (
           <BrowseAds>
-            <button onClick={closeAds} className="browse-button">
-              Close
-            </button>
-            <p>Sign-in is required to use all features.</p>
+            <div className="browse-button-container">
+              <button onClick={closeAds} className="browse-button">
+                Close
+              </button>
+              <span>Sign-in is required to use all features</span>
+            </div>
           </BrowseAds>
         )}
       </dialog>

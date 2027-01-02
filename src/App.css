@@ -278,6 +278,8 @@ main#ad_content_area {
 }
 
 article {
+  padding-left: 10px;
+  padding-right: 10px;
   max-width: 800px;
   margin: 0 auto;
   p,
@@ -370,6 +372,7 @@ a {
   display: flex;
   gap: 12px;
   align-items: center;
+  justify-content: center;
 }
 
 .browse-button {
@@ -400,7 +403,7 @@ dialog.drones {
   margin: auto;
   border: none;
   background: #ffffff;
-  overflow: hidden;
+  overflow: auto;
   padding: 0;
 }
 
